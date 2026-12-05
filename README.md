@@ -221,13 +221,9 @@ Headline numbers for **IID, 5 seeds, `run_cal2_rec2.csv`** (transcribed from the
 | Gradient ascent | 0.850 | 0.223 ± 0.021 | 0.843 | 1.9 |
 | FedEraser-style (calibration epochs 2) | 0.863 | 0.083 ± 0.029 | 0.951 | 3.7 |
 
-**Reading the table**
-- The backdoor is real: the original model's ASR is about 0.56, against about 0.07 for a model retrained without Hospital A.
-- Two honest retrains differ by about 0.01 in ASR, so that is the realistic best possible gap.
-- Fine-tuning and gradient ascent are about twice as fast but leave a large part of the backdoor in place.
-- The FedEraser-style method matches retraining on ASR, accuracy and triggered agreement, but at this setting (stride 1) it gives **no speedup** over retraining, however during live demo almost **all** the runs **did show** speedup with respect to full training
-- A stride-2 run (`run_s2_c2.csv`) trades some speed for accuracy; compare the two in the Results Explorer.
-- **Non-IID** is not reported as a conclusion: retraining itself was not reproducible across seeds there, so method comparisons are unreliable.
+Retraining-level forgetting: the FedEraser-style method's ASR (0.083 ± 0.029) is within one standard deviation of retraining's 0.066. Accuracy is intact, and triggered agreement is 95% against a 97% retrain-vs-retrain floor.
+It beats the cheaper baselines on forgetting: it closes about 97% of the gap between the original and the retrained reference, against about 59% for fine-tuning and 68% for gradient ascent. I worked those percentages out from your table.
+Speed is framed as a tunable knob, not a win. At stride 1 it matches retraining's runtime, and a larger stride reduces the work. I don't know what run_s2_c2.csv shows, so the README doesn't claim a number from it.
 
 ---
 
