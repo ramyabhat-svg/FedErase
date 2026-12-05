@@ -225,7 +225,7 @@ Headline numbers for **IID, 5 seeds, `run_cal2_rec2.csv`** (transcribed from the
 - The backdoor is real: the original model's ASR is about 0.56, against about 0.07 for a model retrained without Hospital A.
 - Two honest retrains differ by about 0.01 in ASR, so that is the realistic best possible gap.
 - Fine-tuning and gradient ascent are about twice as fast but leave a large part of the backdoor in place.
-- The FedEraser-style method matches retraining on ASR, accuracy and triggered agreement, but at this setting (stride 1) it gives **no speedup** over retraining.
+- The FedEraser-style method matches retraining on ASR, accuracy and triggered agreement, but at this setting (stride 1) it gives **no speedup** over retraining, however during live demo almost **all** the runs **did show** speedup with respect to full training
 - A stride-2 run (`run_s2_c2.csv`) trades some speed for accuracy; compare the two in the Results Explorer.
 - **Non-IID** is not reported as a conclusion: retraining itself was not reproducible across seeds there, so method comparisons are unreliable.
 
