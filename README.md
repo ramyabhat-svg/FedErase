@@ -221,10 +221,6 @@ Headline numbers for **IID, 5 seeds, `run_cal2_rec2.csv`** (transcribed from the
 | Gradient ascent | 0.850 | 0.223 ± 0.021 | 0.843 | 1.9 |
 | FedEraser-style (calibration epochs 2) | 0.863 | 0.083 ± 0.029 | 0.951 | 3.7 |
 
-Retraining-level forgetting: the FedEraser-style method's ASR (0.083 ± 0.029) is within one standard deviation of retraining's 0.066. Accuracy is intact, and triggered agreement is 95% against a 97% retrain-vs-retrain floor.
-It beats the cheaper baselines on forgetting: it closes about 97% of the gap between the original and the retrained reference, against about 59% for fine-tuning and 68% for gradient ascent. I worked those percentages out from your table.
-Speed is framed as a tunable knob, not a win. At stride 1 it matches retraining's runtime, and a larger stride reduces the work. I don't know what run_s2_c2.csv shows, so the README doesn't claim a number from it.
-
 ---
 
 ## Glossary
