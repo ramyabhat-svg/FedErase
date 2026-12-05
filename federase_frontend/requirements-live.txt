@@ -1,0 +1,6 @@
+# Only needed for LIVE execution (calls your federase_v2.py / federase_v3.py)
+-r requirements.txt
+torch
+medmnist
+scikit-learn
+scipy
